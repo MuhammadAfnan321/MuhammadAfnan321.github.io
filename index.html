@@ -10,325 +10,346 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#faf9f6; --ink:#111111; --muted:#6f6f6a; --line:#e3e1da;
-  --accent:#0f766e;
+  --bg:#05090c; --bg2:#081118; --panel:rgba(45,212,191,.045);
+  --ink:#eef7f6; --muted:#8fb0b5; --faint:#5b7a7f;
+  --line:rgba(45,212,191,.18); --line-soft:rgba(148,210,205,.12);
+  --teal:#2dd4bf; --cyan:#22d3ee; --teal-dark:#04241f;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 480px at 50% -120px, rgba(45,212,191,.14), transparent 65%),
+    radial-gradient(700px 500px at 110% 40%, rgba(34,211,238,.07), transparent 60%),
+    linear-gradient(rgba(148,210,205,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,210,205,.035) 1px, transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px}
 a{color:inherit}
-::selection{background:var(--ink);color:var(--bg)}
+::selection{background:var(--teal);color:var(--teal-dark)}
+.page{position:relative;z-index:1}
+.wrap{width:min(1160px,100% - 44px);margin:0 auto}
 
-/* ---------- sidebar ---------- */
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:56px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0;z-index:50;background:var(--bg)}
-.sidebar .logo{font-weight:900;font-size:15px;letter-spacing:-.02em;text-decoration:none}
-.sidebar .socials{display:flex;flex-direction:column;gap:20px;align-items:center}
-.sidebar .socials a{writing-mode:vertical-rl;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .25s}
-.sidebar .socials a:hover{color:var(--ink)}
-.sidebar .copy{writing-mode:vertical-rl;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.22em;color:var(--muted)}
-.page{margin-left:56px}
+/* ---------- top nav ---------- */
+.topnav{position:sticky;top:0;z-index:60;backdrop-filter:blur(12px);background:rgba(5,9,12,.78);border-bottom:1px solid var(--line-soft)}
+.topnav .wrap{display:flex;align-items:center;justify-content:space-between;padding:15px 0}
+.logo{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--teal);font-weight:600}
+.nav-links{display:flex;gap:30px}
+.nav-links a{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .25s}
+.nav-links a:hover{color:var(--teal)}
 
-/* ---------- hero / bio ---------- */
-.hero{padding:72px 6vw 30px;max-width:900px}
-.hero h1{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.02em}
-.hero .bio{margin-top:20px;font-size:clamp(17px,2vw,22px);line-height:1.5;font-weight:500;max-width:640px}
-.hero .bio a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:#b9b6ac;transition:text-decoration-color .25s}
-.hero .bio a:hover{text-decoration-color:var(--ink)}
-.hero .meta{margin-top:22px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;gap:26px;flex-wrap:wrap}
-.hero .meta b{color:var(--ink);font-weight:600}
-
-/* ---------- giant menu ---------- */
-.giant{margin-top:44px;border-bottom:1px solid var(--line)}
-.giant a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;border-top:1px solid var(--line);padding:6px 6vw;font-size:clamp(52px,11.5vw,150px);font-weight:900;line-height:1.04;letter-spacing:-.03em;text-transform:uppercase;transition:background .3s,color .3s,padding-left .3s}
-.giant a .arrow{font-size:.45em;font-weight:400;opacity:0;transform:translateX(-14px);transition:opacity .3s,transform .3s}
-.giant a:hover{background:var(--ink);color:var(--bg);padding-left:8vw}
-.giant a:hover .arrow{opacity:1;transform:translateX(0)}
-.giant a .idx{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:400;letter-spacing:.2em;align-self:flex-start;margin-top:2.2em;color:var(--muted)}
-.giant a:hover .idx{color:var(--bg)}
+/* ---------- hero ---------- */
+.hero{position:relative;text-align:center;padding:96px 0 84px;overflow:hidden}
+.radar{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:640px;height:640px;pointer-events:none}
+.radar .ring{position:absolute;inset:0;border:1px dashed rgba(45,212,191,.28);border-radius:50%}
+.radar .ring.r2{inset:90px;border-color:rgba(45,212,191,.2)}
+.radar .ring.r3{inset:180px;border-style:solid;border-color:rgba(45,212,191,.14)}
+.radar .ring.r4{inset:262px;border-color:rgba(34,211,238,.35)}
+.radar .node{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px 3px rgba(45,212,191,.75)}
+.radar .node.n1{left:12%;top:30%}
+.radar .node.n2{right:16%;top:20%;background:var(--cyan);box-shadow:0 0 14px 3px rgba(34,211,238,.7)}
+.radar .node.n3{right:24%;bottom:14%}
+.radar .node.n4{left:22%;bottom:22%;background:var(--cyan);box-shadow:0 0 14px 3px rgba(34,211,238,.7)}
+.hero-inner{position:relative}
+.hero .sysline{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--teal)}
+.hero h1{margin-top:20px;font-size:clamp(44px,8.6vw,104px);font-weight:900;letter-spacing:-.015em;line-height:.98;text-transform:uppercase;text-shadow:0 0 44px rgba(45,212,191,.28)}
+.hero .role{margin-top:16px;font-family:"JetBrains Mono",monospace;font-size:clamp(11px,1.7vw,15px);letter-spacing:.34em;text-transform:uppercase;color:var(--cyan)}
+.hero .bio{margin:24px auto 0;max-width:620px;font-size:16.5px;line-height:1.65;color:#c4d8d6}
+.hero .bio a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(45,212,191,.4)}
+.hero .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:14px 28px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--teal);transition:all .25s}
+.btn-solid{background:var(--teal);color:var(--teal-dark);box-shadow:0 0 26px rgba(45,212,191,.35)}
+.btn-solid:hover{background:transparent;color:var(--teal)}
+.btn-ghost{background:transparent;color:var(--teal)}
+.btn-ghost:hover{background:rgba(45,212,191,.12)}
+.stack-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.stack-strip span{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line-soft);border-radius:999px;padding:5px 12px;background:rgba(8,17,24,.6)}
+.hero .meta{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:30px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.hero .meta b{color:var(--muted);font-weight:600}
 
 /* ---------- sections ---------- */
-section{padding:80px 6vw 10px;max-width:1180px}
-.kicker{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-h2{font-size:clamp(34px,5.5vw,64px);font-weight:900;letter-spacing:-.03em;line-height:1;text-transform:uppercase}
-.lede{margin-top:18px;font-size:17px;line-height:1.6;max-width:680px;color:#2b2b28}
-.lede a{text-decoration:underline;text-underline-offset:3px}
+section{padding:78px 0 8px}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.kicker::before{content:"// "}
+h2{font-size:clamp(32px,5vw,56px);font-weight:900;letter-spacing:-.02em;line-height:1;text-transform:uppercase}
+.lede{margin-top:18px;font-size:16.5px;line-height:1.65;max-width:680px;color:#c4d8d6}
+.lede strong{color:var(--ink)}
+.stat-row{display:flex;gap:40px;margin-top:30px;flex-wrap:wrap}
+.stat-row .n{font-size:36px;font-weight:900;color:var(--teal);text-shadow:0 0 22px rgba(45,212,191,.4)}
+.stat-row .l{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:2px}
 
-/* projects list */
-.rows{margin-top:36px;border-bottom:1px solid var(--line)}
-.row{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:baseline;padding:22px 4px;border-top:1px solid var(--line);transition:background .25s,padding-left .25s}
-.row:hover{background:#f1efe8;padding-left:14px}
-.row .num{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
-.row h3{font-size:clamp(20px,2.6vw,30px);font-weight:800;letter-spacing:-.01em}
-.row p{margin-top:6px;font-size:14.5px;line-height:1.55;color:#3c3c38;max-width:560px}
-.row .tags{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right;white-space:nowrap}
-.concept-tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:2px 8px;margin-left:10px;vertical-align:middle}
+/* projects */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:38px}
+.card{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--panel);backdrop-filter:blur(6px);transition:border-color .25s,box-shadow .25s,transform .25s}
+.card:hover{border-color:rgba(45,212,191,.55);box-shadow:0 0 30px rgba(45,212,191,.13);transform:translateY(-3px)}
+.card .num{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);letter-spacing:.2em}
+.card h3{font-size:20px;font-weight:800;margin-top:10px;letter-spacing:-.01em}
+.card p{margin-top:9px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.card .tags{margin-top:16px;display:flex;gap:7px;flex-wrap:wrap}
+.card .tags span{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--cyan);border:1px solid var(--line-soft);border-radius:999px;padding:3px 9px}
+.concept-tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-dark);background:var(--teal);border-radius:999px;padding:2.5px 8px;margin-left:9px;vertical-align:middle;font-weight:600}
 
 /* skills */
-.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;margin-top:36px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.skill-cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px}
-.skill-cell h3{font-size:16px;font-weight:800;margin-bottom:4px}
-.skill-cell .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px;margin-top:38px}
+.skill-cell{border:1px solid var(--line-soft);border-radius:16px;padding:24px;background:rgba(8,17,24,.55)}
+.skill-cell h3{font-size:15.5px;font-weight:800}
+.skill-cell .sub{font-size:12.5px;color:var(--faint);margin:4px 0 15px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid #cfccc2;border-radius:999px;padding:4px 10px;background:#fff}
-.dev-note{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+.chip{font-family:"JetBrains Mono",monospace;font-size:11px;color:#d7efec;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(45,212,191,.06)}
+.dev-note{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:10px}
 
-/* two-col info */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px}
-.info-card{border:1px solid var(--line);border-radius:16px;padding:28px;background:#fff}
-.info-card h3{font-size:21px;font-weight:800;letter-spacing:-.01em}
-.info-card .org{font-weight:600;margin-top:4px}
-.info-card p{margin-top:10px;font-size:14.5px;line-height:1.6;color:#3c3c38}
-.stat-row{display:flex;gap:34px;margin-top:20px}
-.stat-row .n{font-size:32px;font-weight:900;letter-spacing:-.02em}
-.stat-row .l{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.cert-list{margin-top:14px;font-size:14.5px;line-height:1.9;color:#3c3c38}
+/* info cards */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:38px}
+.info-card{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--panel)}
+.info-card h3{font-size:21px;font-weight:800}
+.info-card .org{font-weight:600;color:var(--teal);margin-top:4px}
+.info-card p{margin-top:11px;font-size:14.5px;line-height:1.65;color:var(--muted)}
+.cert-list{margin-top:15px;font-size:14.5px;line-height:1.85;color:var(--muted)}
+.cert-list strong{color:var(--ink)}
 
 /* cv */
-.cv-frame{margin-top:36px;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}
-.cv-frame iframe{display:block;width:100%;height:min(88vh,960px);border:1px solid var(--line);border-radius:10px;background:#fff}
-.cv-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);transition:background .25s,color .25s}
-.btn-dark{background:var(--ink);color:var(--bg)}
-.btn-dark:hover{background:transparent;color:var(--ink)}
-.btn-ghost{background:transparent;color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:var(--bg)}
-.cv-note{font-size:13.5px;color:var(--muted)}
+.cv-frame{margin-top:38px;border:1px solid var(--line);border-radius:16px;padding:12px;background:rgba(8,17,24,.7);box-shadow:0 0 40px rgba(45,212,191,.07)}
+.cv-frame iframe{display:block;width:100%;height:min(88vh,960px);border:1px solid var(--line-soft);border-radius:10px;background:#fff}
+.cv-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.cv-note{font-size:13.5px;color:var(--faint)}
 
 /* contact */
-.contact-big{margin-top:30px;font-size:clamp(24px,4.4vw,52px);font-weight:900;letter-spacing:-.02em;line-height:1.15}
-.contact-big a{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:#c9c6bb;transition:text-decoration-color .25s}
-.contact-big a:hover{text-decoration-color:var(--ink)}
+.contact-big{margin-top:28px;font-size:clamp(23px,4.2vw,48px);font-weight:900;letter-spacing:-.02em;line-height:1.18}
+.contact-big a{color:var(--teal);text-decoration:none;border-bottom:3px solid rgba(45,212,191,.4);transition:border-color .25s}
+.contact-big a:hover{border-color:var(--teal)}
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:44px}
-.contact-grid .l{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.contact-grid .v{font-size:16.5px;font-weight:600}
+.contact-grid .l{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.contact-grid .v{font-size:16px;font-weight:600}
 .contact-grid a.v{text-decoration:none}
-.contact-grid a.v:hover{text-decoration:underline}
-.end{padding:70px 6vw 46px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1180px}
+.contact-grid a.v:hover{color:var(--teal)}
+.end{margin-top:84px;border-top:1px solid var(--line-soft);padding:26px 0 40px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
 @media (max-width:760px){
-  .sidebar{display:none}
-  .page{margin-left:0}
-  .hero{padding-top:44px}
-  .row{grid-template-columns:34px 1fr}
-  .row .tags{display:none}
+  .nav-links{gap:18px}
+  .nav-links a:nth-child(2){display:none}
+  .hero{padding:70px 0 60px}
+  .radar{width:440px;height:440px}
   .two-col{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
+<div class="page">
 
-<aside class="sidebar">
-  <a class="logo" href="#top">MA</a>
-  <div class="socials">
-    <a href="https://github.com/MuhammadAfnan321" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/muhammad-afnan-24515a277" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:gafnankhan060@gmail.com">Email</a>
+  <!-- NAV -->
+  <div class="topnav">
+    <div class="wrap">
+      <a class="logo" href="#top">MA<b>://</b>AFNAN</a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </div>
-  <div class="copy">&copy; 2026</div>
-</aside>
 
-<div class="page" id="top">
-
-  <!-- HERO / BIO -->
-  <header class="hero">
-    <h1>Muhammad Afnan</h1>
-    <p class="bio">AI &amp; Machine Learning Engineer building computer vision systems, ML applications and workflow automations. Final-year BS AI &amp; ML student at the <a href="#education">University of Agriculture Peshawar</a>, trained at <a href="#experience">BrightLancer Academy</a> — now seeking an AI/ML internship or junior engineering role.</p>
-    <div class="meta">
-      <span><b>Location</b> &nbsp;Peshawar, Pakistan</span>
-      <span><b>Status</b> &nbsp;Open to opportunities</span>
-      <span><b>Focus</b> &nbsp;Vision · Automation · Android</span>
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="radar" aria-hidden="true">
+      <div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>
+      <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span>
+    </div>
+    <div class="wrap hero-inner">
+      <p class="sysline">System online — Portfolio v3.0</p>
+      <h1>Muhammad<br>Afnan</h1>
+      <p class="role">AI &amp; Machine Learning Engineer</p>
+      <p class="bio">Building computer vision systems, ML applications and workflow automations. Final-year BS AI &amp; ML student at the <a href="#education">University of Agriculture Peshawar</a>, trained at <a href="#experience">BrightLancer Academy</a> — now seeking an AI/ML internship or junior engineering role.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#projects">View Projects</a>
+        <a class="btn btn-ghost" href="AfnanCV.pdf" download>Download CV</a>
+      </div>
+      <div class="stack-strip">
+        <span>YOLO</span><span>OpenCV</span><span>Python</span><span>scikit-learn</span><span>Flask</span><span>Node.js</span><span>Kotlin</span><span>n8n</span><span>MCP</span>
+      </div>
+      <div class="meta">
+        <span><b>Location</b> &nbsp;Peshawar, Pakistan</span>
+        <span><b>Status</b> &nbsp;Open to opportunities</span>
+        <span><b>Focus</b> &nbsp;Vision · Automation · Android</span>
+      </div>
     </div>
   </header>
 
-  <!-- GIANT MENU -->
-  <nav class="giant" aria-label="Portfolio sections">
-    <a href="#projects"><span>Projects</span><span class="idx">01</span><span class="arrow">&#8599;</span></a>
-    <a href="#about"><span>About</span><span class="idx">02</span><span class="arrow">&#8599;</span></a>
-    <a href="#skills"><span>Skills</span><span class="idx">03</span><span class="arrow">&#8599;</span></a>
-    <a href="#cv"><span>CV</span><span class="idx">04</span><span class="arrow">&#8599;</span></a>
-    <a href="#contact"><span>Contact</span><span class="idx">05</span><span class="arrow">&#8599;</span></a>
-  </nav>
-
   <!-- PROJECTS -->
   <section id="projects">
-    <p class="kicker">Selected work</p>
-    <h2>Projects</h2>
-    <div class="rows">
-      <article class="row">
-        <span class="num">01</span>
-        <div>
+    <div class="wrap">
+      <p class="kicker">Selected work</p>
+      <h2>Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="num">01 / COMPUTER VISION</span>
           <h3>Real-Time Object Detection &amp; Tracking</h3>
           <p>Computer vision pipeline for real-time object detection and tracking, built for live video streams.</p>
-        </div>
-        <span class="tags">YOLO · OpenCV<br>Deep SORT</span>
-      </article>
-      <article class="row">
-        <span class="num">02</span>
-        <div>
+          <div class="tags"><span>YOLO</span><span>OpenCV</span><span>Deep SORT</span></div>
+        </article>
+        <article class="card">
+          <span class="num">02 / ANDROID APP</span>
           <h3>DocFlow — Android PDF Tools</h3>
           <p>Android application for everyday PDF tools, built with a clean MVVM architecture.</p>
-        </div>
-        <span class="tags">Kotlin · MVVM<br>Hilt · Room</span>
-      </article>
-      <article class="row">
-        <span class="num">03</span>
-        <div>
+          <div class="tags"><span>Kotlin</span><span>MVVM</span><span>Hilt</span><span>Room</span></div>
+        </article>
+        <article class="card">
+          <span class="num">03 / AUTOMATION</span>
           <h3>n8n WhatsApp Automation Bot</h3>
           <p>Automated WhatsApp workflows integrated with the Meta Cloud API for messaging automation.</p>
-        </div>
-        <span class="tags">n8n · Meta<br>Cloud API</span>
-      </article>
-      <article class="row">
-        <span class="num">04</span>
-        <div>
+          <div class="tags"><span>n8n</span><span>Meta Cloud API</span></div>
+        </article>
+        <article class="card">
+          <span class="num">04 / AI TOOLING</span>
           <h3>MCP Server</h3>
           <p>A Model Context Protocol server built from scratch, connecting AI models to tools and data.</p>
-        </div>
-        <span class="tags">Node.js<br>TypeScript</span>
-      </article>
-      <article class="row">
-        <span class="num">05</span>
-        <div>
+          <div class="tags"><span>Node.js</span><span>TypeScript</span><span>MCP</span></div>
+        </article>
+        <article class="card">
+          <span class="num">05 / ML CHATBOT</span>
           <h3>FAQ Chatbot</h3>
           <p>Flask and scikit-learn TF-IDF chatbot that answers frequently asked questions — built as a CodeAlpha submission.</p>
-        </div>
-        <span class="tags">Flask · TF-IDF<br>scikit-learn</span>
-      </article>
-      <article class="row">
-        <span class="num">06</span>
-        <div>
-          <h3>More ML &amp; App Work</h3>
+          <div class="tags"><span>Flask</span><span>TF-IDF</span><span>scikit-learn</span></div>
+        </article>
+        <article class="card">
+          <span class="num">06 / MORE ML &amp; APPS</span>
+          <h3>Additional Projects</h3>
           <p>Age Detection System, Stock Market Predictor and Sehat Sathi — additional machine learning and app projects.</p>
-        </div>
-        <span class="tags">ML · Apps</span>
-      </article>
-      <article class="row">
-        <span class="num">07</span>
-        <div>
+          <div class="tags"><span>ML</span><span>Apps</span></div>
+        </article>
+        <article class="card">
+          <span class="num">07 / GENAI</span>
           <h3>RAG Research Assistant<span class="concept-tag">Concept</span></h3>
           <p>Document Q&amp;A with retrieval, citations and LLM-generated summaries.</p>
-        </div>
-        <span class="tags">RAG · LLM<br>Retrieval</span>
-      </article>
-      <article class="row">
-        <span class="num">08</span>
-        <div>
+          <div class="tags"><span>RAG</span><span>LLM</span><span>Retrieval</span></div>
+        </article>
+        <article class="card">
+          <span class="num">08 / GENAI</span>
           <h3>AI-Powered Data Insights Dashboard<span class="concept-tag">Concept</span></h3>
           <p>Clean and visualize datasets; generate natural-language insight summaries.</p>
-        </div>
-        <span class="tags">Data viz<br>pandas</span>
-      </article>
-      <article class="row">
-        <span class="num">09</span>
-        <div>
+          <div class="tags"><span>Data viz</span><span>pandas</span></div>
+        </article>
+        <article class="card">
+          <span class="num">09 / GENAI</span>
           <h3>Natural-Language SQL Analyst<span class="concept-tag">Concept</span></h3>
           <p>Translate questions into validated SQL and explain query results.</p>
-        </div>
-        <span class="tags">SQL<br>NL-to-SQL</span>
-      </article>
+          <div class="tags"><span>SQL</span><span>NL-to-SQL</span></div>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- ABOUT -->
   <section id="about">
-    <p class="kicker">Profile</p>
-    <h2>About</h2>
-    <p class="lede">I'm a <strong>final-year BS Artificial Intelligence &amp; Machine Learning student</strong> at the University of Agriculture Peshawar, focused on building practical AI systems — not just models in notebooks.</p>
-    <p class="lede">My work spans <strong>computer vision pipelines</strong> (real-time detection and tracking with YOLO, OpenCV and Deep SORT), <strong>machine learning applications</strong>, <strong>workflow automations</strong> with n8n and the Meta Cloud API, and <strong>Android tools</strong> built in Kotlin.</p>
-    <p class="lede">I completed AI training at <strong>BrightLancer Academy</strong> and hold <strong>11 professional certifications</strong>. I'm now looking for an <strong>AI/ML internship or junior engineering role</strong> where I can contribute to real products and keep growing in generative AI and data analytics.</p>
-    <div class="stat-row">
-      <div><div class="n">11</div><div class="l">Certifications</div></div>
-      <div><div class="n">3.22</div><div class="l">CGPA</div></div>
-      <div><div class="n">2027</div><div class="l">Graduating</div></div>
+    <div class="wrap">
+      <p class="kicker">Profile</p>
+      <h2>About</h2>
+      <p class="lede">I'm a <strong>final-year BS Artificial Intelligence &amp; Machine Learning student</strong> at the University of Agriculture Peshawar, focused on building practical AI systems — not just models in notebooks.</p>
+      <p class="lede">My work spans <strong>computer vision pipelines</strong> (real-time detection and tracking with YOLO, OpenCV and Deep SORT), <strong>machine learning applications</strong>, <strong>workflow automations</strong> with n8n and the Meta Cloud API, and <strong>Android tools</strong> built in Kotlin.</p>
+      <p class="lede">I completed AI training at <strong>BrightLancer Academy</strong> and hold <strong>11 professional certifications</strong>. I'm now looking for an <strong>AI/ML internship or junior engineering role</strong> where I can contribute to real products and keep growing in generative AI and data analytics.</p>
+      <div class="stat-row">
+        <div><div class="n">11</div><div class="l">Certifications</div></div>
+        <div><div class="n">3.22</div><div class="l">CGPA</div></div>
+        <div><div class="n">2027</div><div class="l">Graduating</div></div>
+      </div>
     </div>
   </section>
 
   <!-- SKILLS -->
   <section id="skills">
-    <p class="kicker">What I work with</p>
-    <h2>Skills</h2>
-    <div class="skill-grid">
-      <div class="skill-cell">
-        <h3>Machine Learning &amp; Computer Vision</h3>
-        <p class="sub">Detection, tracking and ML modeling</p>
-        <div class="chips"><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">Deep SORT</span><span class="chip">scikit-learn</span></div>
-      </div>
-      <div class="skill-cell">
-        <h3>Backend &amp; Web</h3>
-        <p class="sub">APIs, servers and web backends</p>
-        <div class="chips"><span class="chip">Flask</span><span class="chip">Node.js</span><span class="chip">TypeScript</span></div>
-      </div>
-      <div class="skill-cell">
-        <h3>Mobile Development</h3>
-        <p class="sub">Native Android applications</p>
-        <div class="chips"><span class="chip">Kotlin</span><span class="chip">MVVM</span><span class="chip">Hilt</span><span class="chip">Room</span></div>
-      </div>
-      <div class="skill-cell">
-        <h3>Automation &amp; AI</h3>
-        <p class="sub">Workflows, bots and AI tooling</p>
-        <div class="chips"><span class="chip">n8n</span><span class="chip">Meta Cloud API</span><span class="chip">MCP</span><span class="chip">Prompt engineering</span></div>
-      </div>
-      <div class="skill-cell">
-        <span class="dev-note">Developing</span>
-        <h3>Generative AI &amp; Data Analytics</h3>
-        <p class="sub">Focus areas I am actively developing</p>
-        <div class="chips"><span class="chip">LLM applications</span><span class="chip">RAG workflows</span><span class="chip">Data cleaning</span><span class="chip">EDA</span><span class="chip">Data visualization</span><span class="chip">SQL</span><span class="chip">Python / pandas</span></div>
+    <div class="wrap">
+      <p class="kicker">What I work with</p>
+      <h2>Skills</h2>
+      <div class="skill-grid">
+        <div class="skill-cell">
+          <h3>Machine Learning &amp; Computer Vision</h3>
+          <p class="sub">Detection, tracking and ML modeling</p>
+          <div class="chips"><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">Deep SORT</span><span class="chip">scikit-learn</span></div>
+        </div>
+        <div class="skill-cell">
+          <h3>Backend &amp; Web</h3>
+          <p class="sub">APIs, servers and web backends</p>
+          <div class="chips"><span class="chip">Flask</span><span class="chip">Node.js</span><span class="chip">TypeScript</span></div>
+        </div>
+        <div class="skill-cell">
+          <h3>Mobile Development</h3>
+          <p class="sub">Native Android applications</p>
+          <div class="chips"><span class="chip">Kotlin</span><span class="chip">MVVM</span><span class="chip">Hilt</span><span class="chip">Room</span></div>
+        </div>
+        <div class="skill-cell">
+          <h3>Automation &amp; AI</h3>
+          <p class="sub">Workflows, bots and AI tooling</p>
+          <div class="chips"><span class="chip">n8n</span><span class="chip">Meta Cloud API</span><span class="chip">MCP</span><span class="chip">Prompt engineering</span></div>
+        </div>
+        <div class="skill-cell">
+          <span class="dev-note">Developing</span>
+          <h3>Generative AI &amp; Data Analytics</h3>
+          <p class="sub">Focus areas I am actively developing</p>
+          <div class="chips"><span class="chip">LLM applications</span><span class="chip">RAG workflows</span><span class="chip">Data cleaning</span><span class="chip">EDA</span><span class="chip">Data visualization</span><span class="chip">SQL</span><span class="chip">Python / pandas</span></div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- EXPERIENCE + EDUCATION -->
   <section id="experience">
-    <p class="kicker">Background</p>
-    <h2>Experience</h2>
-    <div class="two-col">
-      <article class="info-card">
-        <p class="kicker">Work experience</p>
-        <h3>AI Training Intern</h3>
-        <p class="org">BrightLancer Academy</p>
-        <p>Completed structured practical training in applied AI and machine learning, applying concepts to data, modeling and deployment-focused project work — connecting directly to my portfolio: computer vision, chatbots and automation systems.</p>
-      </article>
-      <article class="info-card" id="education">
-        <p class="kicker">Education</p>
-        <h3>BS Artificial Intelligence &amp; Machine Learning</h3>
-        <p class="org">University of Agriculture Peshawar</p>
-        <p>Final-year student building a portfolio across computer vision, ML applications, automation and Android development alongside my degree.</p>
-        <div class="cert-list"><strong>11 professional certifications</strong> from DeepLearning.AI · Google Cloud · University of Michigan · University at Buffalo · Vanderbilt University</div>
-      </article>
+    <div class="wrap">
+      <p class="kicker">Background</p>
+      <h2>Experience</h2>
+      <div class="two-col">
+        <article class="info-card">
+          <p class="kicker">Work experience</p>
+          <h3>AI Training Intern</h3>
+          <p class="org">BrightLancer Academy</p>
+          <p>Completed structured practical training in applied AI and machine learning, applying concepts to data, modeling and deployment-focused project work — connecting directly to my portfolio: computer vision, chatbots and automation systems.</p>
+        </article>
+        <article class="info-card" id="education">
+          <p class="kicker">Education</p>
+          <h3>BS Artificial Intelligence &amp; Machine Learning</h3>
+          <p class="org">University of Agriculture Peshawar</p>
+          <p>Final-year student building a portfolio across computer vision, ML applications, automation and Android development alongside my degree.</p>
+          <div class="cert-list"><strong>11 professional certifications</strong> from DeepLearning.AI · Google Cloud · University of Michigan · University at Buffalo · Vanderbilt University</div>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- CV -->
   <section id="cv">
-    <p class="kicker">Resume</p>
-    <h2>My CV</h2>
-    <div class="cv-frame">
-      <iframe src="AfnanCV.pdf" title="Muhammad Afnan - CV"></iframe>
-    </div>
-    <div class="cv-actions">
-      <a class="btn btn-dark" href="AfnanCV.pdf" download>Download CV (PDF)</a>
-      <span class="cv-note">If the CV does not load above, the download button will give you the file directly.</span>
+    <div class="wrap">
+      <p class="kicker">Resume</p>
+      <h2>My CV</h2>
+      <div class="cv-frame">
+        <iframe src="AfnanCV.pdf" title="Muhammad Afnan - CV"></iframe>
+      </div>
+      <div class="cv-actions">
+        <a class="btn btn-solid" href="AfnanCV.pdf" download>Download CV (PDF)</a>
+        <span class="cv-note">If the CV does not load above, the download button will give you the file directly.</span>
+      </div>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section id="contact">
-    <p class="kicker">Contact</p>
-    <h2>Get in touch</h2>
-    <p class="contact-big">Let's talk about an internship or junior AI/ML role — <a href="mailto:gafnankhan060@gmail.com">gafnankhan060@gmail.com</a></p>
-    <div class="contact-grid">
-      <div><p class="l">Phone</p><a class="v" href="tel:+923345823913">+92 334 5823913</a></div>
-      <div><p class="l">GitHub</p><a class="v" href="https://github.com/MuhammadAfnan321" target="_blank" rel="noopener">github.com/MuhammadAfnan321</a></div>
-      <div><p class="l">LinkedIn</p><a class="v" href="https://www.linkedin.com/in/muhammad-afnan-24515a277" target="_blank" rel="noopener">muhammad-afnan-24515a277</a></div>
-      <div><p class="l">Location</p><p class="v">Peshawar, Pakistan</p></div>
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2>Get in touch</h2>
+      <p class="contact-big">Let's talk about an internship or junior AI/ML role — <a href="mailto:gafnankhan060@gmail.com">gafnankhan060@gmail.com</a></p>
+      <div class="contact-grid">
+        <div><p class="l">Phone</p><a class="v" href="tel:+923345823913">+92 334 5823913</a></div>
+        <div><p class="l">GitHub</p><a class="v" href="https://github.com/MuhammadAfnan321" target="_blank" rel="noopener">github.com/MuhammadAfnan321</a></div>
+        <div><p class="l">LinkedIn</p><a class="v" href="https://www.linkedin.com/in/muhammad-afnan-24515a277" target="_blank" rel="noopener">muhammad-afnan-24515a277</a></div>
+        <div><p class="l">Location</p><p class="v">Peshawar, Pakistan</p></div>
+      </div>
+      <div class="end">
+        <span>&copy; 2026 Muhammad Afnan</span>
+        <span>AI &amp; Machine Learning Engineer</span>
+        <span>Peshawar, Pakistan</span>
+      </div>
     </div>
   </section>
-
-  <div class="end">
-    <span>&copy; 2026 Muhammad Afnan</span>
-    <span>AI &amp; Machine Learning Engineer</span>
-    <span>Peshawar, Pakistan</span>
-  </div>
 
 </div>
 </body>
